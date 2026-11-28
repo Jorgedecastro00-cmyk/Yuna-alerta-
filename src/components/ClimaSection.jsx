@@ -1,15 +1,49 @@
 import { useState, useEffect, useCallback } from 'react';
 import { PROVINCIAS } from '../data/provincias';
 import { OPENWEATHER_API_KEY as API_KEY } from '../config';
+console.log('VITE_OPENWEATHER_API_KEY:', import.meta.env.VITE_OPENWEATHER_API_KEY);
 
-// Datos de demostración (mismo formato que devuelve OpenWeatherMap).
 // Se usan solo cuando no hay API key o cuando la API no responde.
 const DEMO = {
-    'duarte': { main: { temp: 27.4, feels_like: 30.1, humidity: 88 }, weather: [{ id: 501, description: 'lluvia moderada', icon: '10d' }], wind: { speed: 3.1 }, rain: { '1h': 4.2 }, clouds: { all: 90 } },
-    'hermanas-mirabal': { main: { temp: 26.8, feels_like: 28.9, humidity: 84 }, weather: [{ id: 500, description: 'lluvia ligera', icon: '10d' }], wind: { speed: 2.4 }, rain: { '1h': 1.1 }, clouds: { all: 85 } },
-    'maria-trinidad-sanchez': { main: { temp: 28.2, feels_like: 31.5, humidity: 79 }, weather: [{ id: 803, description: 'muy nuboso', icon: '04d' }], wind: { speed: 4.6 }, clouds: { all: 75 } },
-    'samana': { main: { temp: 29.0, feels_like: 32.2, humidity: 76 }, weather: [{ id: 802, description: 'nubes dispersas', icon: '03d' }], wind: { speed: 5.2 }, clouds: { all: 40 } },
-    'sanchez-ramirez': { main: { temp: 26.1, feels_like: 27.0, humidity: 93 }, weather: [{ id: 521, description: 'chubascos', icon: '09d' }], wind: { speed: 2.8 }, rain: { '1h': 8.3 }, clouds: { all: 100 } },
+    'monsenor-nouel': {
+        coord: { lat: 18.9369, lon: -70.4092 },
+        main: { temp: 25.6, feels_like: 26.8, humidity: 89 },
+        weather: [{ id: 501, description: 'lluvia moderada', icon: '10d' }],
+        wind: { speed: 2.5 },
+        rain: { '1h': 5.4 },
+        clouds: { all: 92 },
+    },
+    'la-vega': {
+        coord: { lat: 19.1322, lon: -70.3761 },
+        main: { temp: 26.9, feels_like: 28.7, humidity: 85 },
+        weather: [{ id: 500, description: 'lluvia ligera', icon: '10d' }],
+        wind: { speed: 2.9 },
+        rain: { '1h': 1.8 },
+        clouds: { all: 80 },
+    },
+    'sanchez-ramirez': {
+        coord: { lat: 19.0527, lon: -70.1494 },
+        main: { temp: 26.1, feels_like: 27.0, humidity: 93 },
+        weather: [{ id: 521, description: 'chubascos', icon: '09d' }],
+        wind: { speed: 2.8 },
+        rain: { '1h': 8.3 },
+        clouds: { all: 100 },
+    },
+    'duarte': {
+        coord: { lat: 19.1667, lon: -69.9167 },
+        main: { temp: 27.4, feels_like: 30.1, humidity: 88 },
+        weather: [{ id: 501, description: 'lluvia moderada', icon: '10d' }],
+        wind: { speed: 3.1 },
+        rain: { '1h': 4.2 },
+        clouds: { all: 90 },
+    },
+    'samana': {
+        coord: { lat: 19.2056, lon: -69.3369 },
+        main: { temp: 29.0, feels_like: 32.2, humidity: 76 },
+        weather: [{ id: 802, description: 'nubes dispersas', icon: '03d' }],
+        wind: { speed: 5.2 },
+        clouds: { all: 40 },
+    },
 };
 
 // Estima el riesgo de inundación a partir de la lluvia y el tipo de clima.
