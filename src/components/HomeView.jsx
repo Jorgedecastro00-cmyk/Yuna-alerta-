@@ -122,37 +122,6 @@ export default function HomeView({ cambiarVista, incidenciasActivas, cargandoInc
         </section>
 
         {/* Sección Informativa / Funcionalidades */}
-        <section id="funcionalidades" style={{ marginTop: '45px' }}>
-            <h2>¡Alertas y Prevención en el Cibao Nordeste!</h2>
-            <div className="funcionalidades-grid">
-            
-            <article className="funcion" onClick={() => cambiarVista('incidencias')}>
-                <h3>Reportes Ciudadanos</h3>
-                <p>La comunidad informa de manera directa sobre el estado de las vías y crecidas del Yuna.</p>
-            </article>
-
-            <article className="funcion" onClick={() => cambiarVista('refugios')}>
-                <h3>Gestión de Albergues</h3>
-                <p>Información coordinada con la Defensa Civil para conocer cupos disponibles.</p>
-            </article>
-
-            <article className="funcion" onClick={() => cambiarVista('reportes')}>
-                <h3>Boletines Oficiales</h3>
-                <p>Datos validados por autoridades competentes para mantener segura a la población.</p>
-            </article>
-
-            <article className="funcion" onClick={() => cambiarVista('clima')}>
-                <h3>Clima por Provincia</h3>
-                <p>Consulta el estado del tiempo y la lluvia que puede provocar crecidas del río.</p>
-            </article>
-
-            <article className="funcion" onClick={() => cambiarVista('simulacro')}>
-                <h3>Simulacro de Alerta</h3>
-                <p>Entrena a tu comunidad con una simulación de los niveles de alerta por inundación.</p>
-            </article>
-
-            </div>
-        </section>
         </div>
     );
 }
